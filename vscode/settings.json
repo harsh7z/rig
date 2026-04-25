@@ -1,0 +1,215 @@
+{
+  // ───────────────────────────────
+  //  General UI & Workbench
+  // ───────────────────────────────
+  "workbench.iconTheme": "hypernym-icons", // Dark OLED-friendly theme
+  "workbench.activityBar.location": "hidden",                       // Hide activity bar (icons on left/bottom)
+  "workbench.sideBar.location": "right",                            // Move sidebar to the right
+  "workbench.statusBar.visible": true,                              // Show status bar (needed for Vim command line)
+  "workbench.startupEditor": "none",                                // Start with empty window
+  "workbench.editor.showTabs": "single",                              // Show current file tab
+  "workbench.editor.labelFormat": "short",                          // Shorter file names in title}
+  "workbench.editor.wrapTabs": false,
+  "workbench.editor.tabSizing": "fit",
+  "workbench.editor.enablePreview": false,                          // Disable preview tabs (open as permanent)
+  "workbench.editor.untitled.labelFormat": "name",                  // Untitled files show just the name
+  "window.zoomLevel": 1,                                            // Slightly zoomed in
+  "window.titleBarStyle": "custom",                                 // Completely hide title bar
+  "window.newWindowDimensions": "maximized",                        // Maximize window on open
+  "window.restoreFullscreen": true,                                 // Remember fullscreen state
+  "window.title": " ",                                              // Window title = none
+  "breadcrumbs.enabled": false,                                     // Hide breadcrumb navigation
+  "chat.commandCenter.enabled": false,                              // Disable new command center (top bar)
+  "workbench.navigationControl.enabled": false,                     // Hide navigation controls
+  "window.commandCenter": false,                                    // Legacy command center off
+  "workbench.layoutControl.enabled": false,
+  "workbench.editor.editorActionsLocation": "hidden",
+  // ───────────────────────────────
+  //  Explorer & Tree Views
+  // ───────────────────────────────
+  "explorer.compactFolders": false,                                 // Show full folder arrows (not compact)
+  "explorer.confirmDragAndDrop": false,                             // No confirmation when dragging files
+  "explorer.confirmDelete": false,                                   // No confirmation when deleting files
+  "workbench.tree.renderIndentGuides": "none",                      // No indent guides in trees
+  "workbench.tree.indent": 8,                                       // Tree indentation width
+  "workbench.tree.enableStickyScroll": false,                       // Disable sticky scroll in trees
+
+  // ───────────────────────────────
+  //  Editor Core Settings
+  // ───────────────────────────────
+  "editor.fontFamily": "JetBrains Mono NL, Menlo, Monaco, 'Courier New', monospace",
+  "editor.fontSize": 12,
+  "editor.fontLigatures": true,                                     // Enable ligatures (=>, ===, etc.)
+  "editor.lineHeight": 1.8,                                         // More breathing room between lines
+  "editor.tabSize": 2,                                              // 2-space indentation
+  "editor.detectIndentation": false,                                // Don't auto-detect tabs/spaces
+  "editor.cursorStyle": "line",                                     // Clean line cursor
+  "editor.cursorBlinking": "smooth",                                // Smooth cursor blink
+  "editor.cursorSmoothCaretAnimation": "on",                        // Smooth cursor movement
+  "editor.cursorWidth": 2,                                          // Slightly thicker cursor
+  "editor.minimap.maxColumn": 60,                                    // Wider minimap
+  "editor.minimap.renderCharacters": false,                          // Show blocks, not text
+  "editor.minimap.scale": 2,                                         // Medium scale
+  "editor.minimap.showSlider": "always",                             // Always show position
+  "editor.minimap.autohide": "none",                                  // Always visible
+  "editor.lineNumbers": "relative",                                  // Relative line numbers — pro navigation
+  "editor.padding.top": 20,                                          // Top padding for breathing room
+  "editor.padding.bottom": 20,                                       // Bottom padding
+  "editor.renderWhitespace": "none",                                // Don't render spaces/tabs
+  "editor.renderLineHighlight": "none",                             // No line highlight
+  "editor.showFoldingControls": "never",                            // Hide fold arrows
+  "editor.guides.indentation": false,                               // No indentation guides
+  "editor.scrollbar.horizontal": "hidden",                          // Hide horizontal scrollbar
+  "editor.scrollbar.vertical": "hidden",                            // Hide scrollbar — use overview ruler instead
+  "editor.overviewRulerBorder": false,                              // No border on overview ruler
+  "editor.overviewRulerLanes": 0,                                   // Hide overview ruler completely
+  "editor.hideCursorInOverviewRuler": true,                         // Hide cursor in ruler
+
+  // ───────────────────────────────
+  //  Editor Features (mostly disabled for minimalism)
+  // ───────────────────────────────
+  "editor.stickyScroll.enabled": false,
+  "editor.colorDecorators": false,                                  // No color previews
+  "editor.codeLens": false,                                         // Hide CodeLens (references, etc.)
+  "editor.links": false,                                            // Disable clickable links
+  "editor.matchBrackets": "always",                                  // Highlight matching brackets
+  "editor.occurrencesHighlight": "off",                             // No highlight of same words
+  "editor.selectionHighlight": false,                               // No selection highlight
+  "editor.parameterHints.enabled": true,                            // Show parameter hints
+  "editor.hover.enabled": "on",                                     // Enable hover tooltips
+  "editor.lightbulb.enabled": "off",                                // No lightbulb
+  "editor.suggestOnTriggerCharacters": false,                       // No auto suggestions
+  "editor.tabCompletion": "off",                                    // No tab completion
+  "editor.snippetSuggestions": "none",                              // No snippets
+  "editor.quickSuggestions": {
+    "comments": "off",
+    "strings": "off",
+    "other": "off"
+  },                                 // No inline suggestions
+  "editor.inlineSuggest.enabled": false,                            // No AI/ghost text suggestions
+
+  // ───────────────────────────────
+  //  Files & Saving
+  // ───────────────────────────────
+  "files.autoSave": "afterDelay",                                   // Auto-save after short delay
+  "files.trimTrailingWhitespace": true,                             // Clean trailing spaces on save
+  "files.insertFinalNewline": true,                                 // Ensure file ends with newline
+
+  // ───────────────────────────────
+  //  Git & SCM
+  // ───────────────────────────────
+  "git.decorations.enabled": true,                                     // Green/red folder tints in explorer
+  "scm.diffDecorations": "all",                                        // Show changes in gutter + minimap + overview ruler
+  "scm.diffDecorationsGutterWidth": 5,                                 // Max width gutter bar
+  "scm.diffDecorationsGutterAction": "diff",                           // Click to see inline diff
+  "diffEditor.renderSideBySide": true,                                 // Side-by-side diff view
+  "diffEditor.ignoreTrimWhitespace": true,                             // Ignore whitespace in diffs
+  "diffEditor.renderIndicators": true,                                 // Show +/- indicators
+  "diffEditor.experimental.showMoves": true,                           // Detect moved code blocks
+  "git.timeline.showAuthor": false,                                    // Cleaner timeline
+  "scm.showHistoryGraph": true,                                        // Show git graph in SCM view
+
+  // ───────────────────────────────
+  //  Telemetry & Unwanted Extensions
+  // ───────────────────────────────
+  "update.showReleaseNotes": false,                                 // Don't show release notes
+  "aws.cloudformation.telemetry.enabled": false,                    // Disable AWS telemetry
+  "github.copilot.enable": {                                        // Completely disable Copilot
+    "*": true
+  },
+
+  // ───────────────────────────────
+  //  Custom Colors (mostly hiding overview ruler junk)
+  // ───────────────────────────────
+  "workbench.colorCustomizations": {
+    "editorCursor.background": "#000000",
+    "editorOverviewRuler.border": "#0000",
+    "editorOverviewRuler.modifiedForeground": "#0000",
+    "editorOverviewRuler.addedForeground": "#0000",
+    "editorOverviewRuler.deletedForeground": "#0000",
+    "editorOverviewRuler.errorForeground": "#0000",
+    "editorOverviewRuler.warningForeground": "#0000",
+    "editorOverviewRuler.infoForeground": "#0000",
+    "editorOverviewRuler.bracketMatchForeground": "#0000",
+    "editorOverviewRuler.findMatchForeground": "#0000",
+    "editorOverviewRuler.rangeHighlightForeground": "#0000",
+    "editorOverviewRuler.selectionHighlightForeground": "#0000",
+    "editorOverviewRuler.wordHighlightForeground": "#0000",
+    "editorOverviewRuler.wordHighlightStrongForeground": "#0000",
+
+    // Minimap git change colors — GitHub style
+    "minimapGutter.addedBackground": "#3FB950",
+    "minimapGutter.modifiedBackground": "#D29922",
+    "minimapGutter.deletedBackground": "#F85149",
+
+    // Gutter + diff colors — GitHub Dark style
+    "editorGutter.addedBackground": "#3FB950CC",
+    "editorGutter.modifiedBackground": "#D29922CC",
+    "editorGutter.deletedBackground": "#F85149CC",
+    "diffEditor.insertedTextBackground": "#3FB95030",
+    "diffEditor.removedTextBackground": "#F8514930",
+    "diffEditor.insertedLineBackground": "#2EA04320",
+    "diffEditor.removedLineBackground": "#F8514920",
+    "diffEditorGutter.insertedLineBackground": "#2EA04330",
+    "diffEditorGutter.removedLineBackground": "#F8514930"
+  },
+
+  // ───────────────────────────────
+  //  TextMate / Syntax Highlighting Tweaks
+  // ───────────────────────────────
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": "comment",
+        "settings": {
+          "fontStyle": "italic"                                     // Italic comments
+        }
+      }
+    ]
+  },
+
+  // ───────────────────────────────
+  //  Emmet
+  // ───────────────────────────────
+  "emmet.triggerExpansionOnTab": true,
+  "jupyter.askForKernelRestart": false,
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "claudeCode.preferredLocation": "sidebar",
+  "workbench.colorTheme": "Vitesse Black",
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "workbench.editorAssociations": {
+    "*.db": "default"
+  },
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+  "git.autofetch": true,
+
+  // ───────────────────────────────
+  //  Minimal but Useful
+  // ───────────────────────────────
+  "editor.bracketPairColorization.enabled": true,                   // Color-coded brackets
+  "editor.inlineSuggest.enabled": true,                             // Ghost text suggestions
+  "editor.wordWrap": "on",                                          // No horizontal scrolling
+  "editor.formatOnSave": true,                                      // Auto-format on save
+  "editor.defaultFormatter": "esbenp.prettier-vscode",              // Consistent formatting
+  "editor.linkedEditing": true,                                     // Rename HTML tags in pairs
+  "editor.smoothScrolling": true,                                   // Smoother scroll
+  "workbench.list.smoothScrolling": true,                           // Smooth scroll in sidebar
+  "terminal.integrated.fontFamily": "JetBrains Mono NL",            // Match editor font
+  "terminal.integrated.fontSize": 10,                               // Match editor font size
+  "terminal.integrated.lineHeight": 1.4,                            // Clean terminal spacing
+  "terminal.integrated.cursorStyle": "line",                        // Match editor cursor
+  "terminal.integrated.cursorBlinking": true,                       // Blinking cursor in terminal
+  // ───────────────────────────────
+  //  GitLens — minimal, just line highlights
+  // ───────────────────────────────
+  "gitlens.codeLens.enabled": false,                                 // No CodeLens clutter
+  "gitlens.currentLine.enabled": false,                              // No inline blame on current line
+  "gitlens.hovers.enabled": false,                                   // No hover popups
+  "gitlens.statusBar.enabled": false,                                // No status bar info
+  "gitlens.changes.locations": ["line", "overview"],                 // Highlight full changed lines
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+  "editor.minimap.enabled": false
+}

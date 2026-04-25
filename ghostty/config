@@ -1,0 +1,53 @@
+# Fruity Punch - Pitch Black Edition
+
+# Font — match VS Code
+font-family = JetBrains Mono NL
+font-size = 12
+window-padding-x = 10
+window-padding-y = 10
+
+# Background - pitch black
+background = 000000
+# Foreground - crisp white
+foreground = f0f0f0
+
+# Cursor
+cursor-color = ff6ac1
+cursor-text = 000000
+
+# Selection
+selection-background = 003d7a
+selection-foreground = f0f0f0
+
+# Palette
+# Black (normal + bright)
+palette = 0=#1a1a2e
+palette = 8=#4a4a6a
+
+# Red (normal + bright) - hot strawberry pink
+palette = 1=#ff3d71
+palette = 9=#ff6b8a
+
+# Green (normal + bright) - electric lime
+palette = 2=#05ff6e
+palette = 10=#50fa7b
+
+# Yellow (normal + bright) - juicy mango
+palette = 3=#ffcc00
+palette = 11=#ffe44d
+
+# Blue (normal + bright) - electric blueberry
+palette = 4=#00b4ff
+palette = 12=#69c3ff
+
+# Magenta (normal + bright) - grape neon
+palette = 5=#ff6ac1
+palette = 13=#ff85d0
+
+# Cyan (normal + bright) - tropical aqua
+palette = 6=#00f5d4
+palette = 14=#72fce3
+
+# White (normal + bright)
+palette = 7=#e0e0e0
+palette = 15=#ffffff

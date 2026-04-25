@@ -1,0 +1,4 @@
+antfu.theme-vitesse
+hypernym-studio.hypernym-icons
+vscodevim.vim
+esbenp.prettier-vscode

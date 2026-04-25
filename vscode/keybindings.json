@@ -1,0 +1,18 @@
+[
+  {
+    "key": "cmd+shift+g",
+    "command": "workbench.view.scm"
+  },
+  {
+    "key": "cmd+shift+h",
+    "command": "pr:github.focus"
+  },
+  {
+    "key": "cmd+m",
+    "command": "editor.action.toggleMinimap"
+  },
+  {
+    "key": "cmd+g",
+    "command": "workbench.action.gotoLine"
+  }
+]
