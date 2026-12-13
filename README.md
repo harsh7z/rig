@@ -4,8 +4,20 @@ My dev environment setup — minimal, dark, focused.
 
 ## Install
 
+The repo is private, so sign in to GitHub first, then clone and run:
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/harsh7z/rig/main/scripts/install.sh | bash
+# 1. Homebrew (asks for your Mac password)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# 2. GitHub CLI + sign in (opens the browser)
+brew install gh
+gh auth login
+
+# 3. Clone and install
+gh repo clone harsh7z/rig ~/rig
+~/rig/scripts/install.sh
 ```
 
 Works on a fresh Mac: installs Homebrew, everything in the `Brewfile` (CLI tools, Node, Bun, Python, VS Code, Docker Desktop, fonts), Rex, Oh My Zsh, Powerlevel10k, the Zsh plugins and Claude Code, then copies the configs below. Safe to re-run.

@@ -2,29 +2,26 @@
 
 # ───────────────────────────────
 #  Rig Installer
-#  Usage: curl -fsSL https://raw.githubusercontent.com/harsh7z/rig/main/scripts/install.sh | bash
+#  Usage: run from a clone of the repo (it is private, see README):
+#           ~/rig/scripts/install.sh
 #  Safe to re-run: skips what is already installed.
 # ───────────────────────────────
 
 set -e
 
-BASE="https://raw.githubusercontent.com/harsh7z/rig/main"
 REX_FEED="https://blob.superlogical.com/public/rex-app/stable-arm64/appcast.xml"
 
-# Download to temp dir
+# Config files are read from the clone this script lives in
+SRC="$(cd "$(dirname "$0")/.." && pwd)"
+if [ ! -f "$SRC/Brewfile" ]; then
+  echo "Run this from a clone of the repo: gh repo clone harsh7z/rig ~/rig && ~/rig/scripts/install.sh"
+  exit 1
+fi
+echo "Installing from $SRC"
+
+# Temp dir for downloads
 TMP=$(mktemp -d)
 trap "rm -rf $TMP" EXIT
-
-echo "Downloading dotfiles..."
-mkdir -p "$TMP"/{vscode,rex,zsh}
-curl -fsSL "$BASE/Brewfile" -o "$TMP/Brewfile"
-curl -fsSL "$BASE/vscode/settings.json" -o "$TMP/vscode/settings.json"
-curl -fsSL "$BASE/vscode/keybindings.json" -o "$TMP/vscode/keybindings.json"
-curl -fsSL "$BASE/vscode/extensions.txt" -o "$TMP/vscode/extensions.txt"
-curl -fsSL "$BASE/rex/appearance.plist" -o "$TMP/rex/appearance.plist"
-curl -fsSL "$BASE/zsh/.zshrc" -o "$TMP/zsh/.zshrc"
-curl -fsSL "$BASE/zsh/.p10k.zsh" -o "$TMP/zsh/.p10k.zsh"
-echo "  ✓ Downloaded"
 
 # ───────────────────────────────
 #  Homebrew
@@ -50,7 +47,7 @@ echo "  ✓ Homebrew"
 # ───────────────────────────────
 echo ""
 echo "→ Tools, apps and fonts from Brewfile..."
-brew bundle --file="$TMP/Brewfile" </dev/null \
+brew bundle --file="$SRC/Brewfile" </dev/null \
   && echo "  ✓ Brewfile" \
   || echo "  ✗ Some Brewfile items failed (see above); continuing"
 
@@ -81,7 +78,7 @@ fi
 if defaults read com.superlogical.rex >/dev/null 2>&1; then
   echo "  - Rex settings already exist, left as they are"
 else
-  defaults import com.superlogical.rex "$TMP/rex/appearance.plist" \
+  defaults import com.superlogical.rex "$SRC/rex/appearance.plist" \
     && echo "  ✓ Rex theme + font" \
     || echo "  ✗ Rex theme + font (failed)"
 fi
@@ -103,8 +100,8 @@ clone_if_missing https://github.com/zsh-users/zsh-autosuggestions.git "$ZSH_CUST
 clone_if_missing https://github.com/zsh-users/zsh-syntax-highlighting.git "$ZSH_CUSTOM_DIR/plugins/zsh-syntax-highlighting"
 echo "  ✓ Oh My Zsh + Powerlevel10k + plugins"
 
-cp "$TMP/zsh/.zshrc" "$HOME/.zshrc"
-cp "$TMP/zsh/.p10k.zsh" "$HOME/.p10k.zsh"
+cp "$SRC/zsh/.zshrc" "$HOME/.zshrc"
+cp "$SRC/zsh/.p10k.zsh" "$HOME/.p10k.zsh"
 echo "  ✓ .zshrc"
 echo "  ✓ .p10k.zsh"
 
@@ -115,8 +112,8 @@ echo ""
 echo "→ VS Code settings..."
 VSCODE_DIR="$HOME/Library/Application Support/Code/User"
 mkdir -p "$VSCODE_DIR"
-cp "$TMP/vscode/settings.json" "$VSCODE_DIR/settings.json"
-cp "$TMP/vscode/keybindings.json" "$VSCODE_DIR/keybindings.json"
+cp "$SRC/vscode/settings.json" "$VSCODE_DIR/settings.json"
+cp "$SRC/vscode/keybindings.json" "$VSCODE_DIR/keybindings.json"
 echo "  ✓ settings.json"
 echo "  ✓ keybindings.json"
 
@@ -128,7 +125,7 @@ command -v code >/dev/null 2>&1 || CODE="/Applications/Visual Studio Code.app/Co
 while IFS= read -r ext; do
   [ -n "$ext" ] || continue
   "$CODE" --install-extension "$ext" --force </dev/null >/dev/null 2>&1 && echo "  ✓ $ext" || echo "  ✗ $ext (failed)"
-done < "$TMP/vscode/extensions.txt"
+done < "$SRC/vscode/extensions.txt"
 
 # ───────────────────────────────
 #  Claude Code
