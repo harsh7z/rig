@@ -153,6 +153,35 @@ echo "→ macOS settings..."
 defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
 echo "  ✓ Disabled press-and-hold for VS Code (enables key repeat for Vim)"
 
+# System keyboard shortcuts (window tiling, Spaces, desktops, ...).
+# The Mac's current shortcuts are saved first so they can be restored.
+mkdir -p "$HOME/.rig-backup"
+defaults export com.apple.symbolichotkeys "$HOME/.rig-backup/symbolichotkeys-$(date +%Y%m%d-%H%M%S).plist" 2>/dev/null || true
+defaults import com.apple.symbolichotkeys "$SRC/macos/symbolichotkeys.plist" \
+  && echo "  ✓ Keyboard shortcuts (previous ones saved in ~/.rig-backup)" \
+  || echo "  ✗ Keyboard shortcuts (failed)"
+
+# Window tiling behaviour: no gaps between tiled windows, no click-desktop-to-hide
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+echo "  ✓ Window tiling settings"
+
+# F1-F12 act as standard function keys
+defaults write -g com.apple.keyboard.fnState -bool true
+echo "  ✓ Function keys"
+
+# Corsair keyboard (USB 6940:7076): swap Option and Command
+defaults -currentHost write -g com.apple.keyboard.modifiermapping.6940-7076-0 -array \
+  '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771298</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771299</integer></dict>' \
+  '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771302</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771303</integer></dict>' \
+  '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771303</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771302</integer></dict>' \
+  '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771299</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771298</integer></dict>'
+echo "  ✓ Corsair keyboard: Option and Command swapped"
+
+# Apply without logging out where macOS allows it
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
+echo "  If a shortcut is not active yet, log out and back in once."
+
 # ───────────────────────────────
 #  Done
 # ───────────────────────────────

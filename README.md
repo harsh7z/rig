@@ -22,6 +22,7 @@ To add a tool to every machine, add a line to `Brewfile`.
 | Vim cheat sheet | `vscode/vim-cheatsheet.md` |
 | Tools and apps | `Brewfile` |
 | Rex theme + font | `rex/appearance.plist` |
+| macOS keyboard shortcuts | `macos/symbolichotkeys.plist` |
 | Zsh config | `zsh/.zshrc` |
 | Powerlevel10k | `zsh/.p10k.zsh` |
 
@@ -49,6 +50,13 @@ To add a tool to every machine, add a line to `Brewfile`.
 - Fruity Punch color scheme on pitch black
 - JetBrains Mono font
 - Settings are applied only where Rex has never been set up
+
+## macOS
+
+- System keyboard shortcuts: window tiling, Spaces, desktop switching
+- Tiled windows without gaps, F1-F12 as standard function keys
+- Corsair keyboard: Option and Command swapped
+- The Mac's previous shortcuts are saved in `~/.rig-backup` before being replaced
 
 ## Zsh
 

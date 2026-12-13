@@ -20,6 +20,12 @@ mkdir -p "$DOTFILES_DIR/rex"
 defaults export com.superlogical.rex - | python3 "$DOTFILES_DIR/scripts/rex-export.py" "$DOTFILES_DIR/rex/appearance.plist"
 echo "✓ Rex"
 
+# macOS system keyboard shortcuts
+mkdir -p "$DOTFILES_DIR/macos"
+defaults export com.apple.symbolichotkeys "$DOTFILES_DIR/macos/symbolichotkeys.plist"
+plutil -convert xml1 "$DOTFILES_DIR/macos/symbolichotkeys.plist"
+echo "✓ macOS keyboard shortcuts"
+
 # Zsh
 cp "$HOME/.zshrc" "$DOTFILES_DIR/zsh/.zshrc"
 cp "$HOME/.p10k.zsh" "$DOTFILES_DIR/zsh/.p10k.zsh"
