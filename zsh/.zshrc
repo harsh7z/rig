@@ -19,6 +19,17 @@ alias zshconfig="vim ~/.zshrc"
 alias ohmyzsh="vim ~/.oh-my-zsh"
 
 # ───────────────────────────────
+#  Local binaries (jobfind, etc.)
+# ───────────────────────────────
+export PATH="$HOME/bin:$PATH"
+
+# ───────────────────────────────
 #  Powerlevel10k
 # ───────────────────────────────
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Claude Code native install (auto-updates)
+export PATH="$HOME/.local/bin:$PATH"
+
+# Claude Code shortcut
+alias cc="claude"

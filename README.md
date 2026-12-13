@@ -8,6 +8,8 @@ My dev environment setup — minimal, dark, focused.
 curl -fsSL https://raw.githubusercontent.com/harsh7z/rig/main/scripts/install.sh | bash
 ```
 
+Works on a fresh Mac: installs Homebrew, VS Code, Ghostty, the fonts, Oh My Zsh, Powerlevel10k and the Zsh plugins if they are missing, then copies the configs below. Safe to re-run.
+
 ## What's included
 
 | Config | Location |
