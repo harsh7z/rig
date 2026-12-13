@@ -9,8 +9,6 @@ ms-python.debugpy
 ms-python.vscode-python-envs
 kevinrose.vsc-python-indent
 njpwerner.autodocstring
-ms-toolsai.jupyter
-ms-toolsai.jupyter-renderers
 bradlc.vscode-tailwindcss
 dsznajder.es7-react-js-snippets
 ecmel.vscode-html-css
