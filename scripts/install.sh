@@ -9,7 +9,7 @@
 
 set -e
 
-REPO_TARBALL="https://github.com/harsh7z/rig/archive/refs/heads/main.tar.gz"
+REPO_TARBALL="https://codeload.github.com/harsh7z/rig/tar.gz/refs/heads/main"
 REX_FEED="https://blob.superlogical.com/public/rex-app/stable-arm64/appcast.xml"
 
 # Temp dir for downloads
