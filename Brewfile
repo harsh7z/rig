@@ -16,7 +16,7 @@ brew "neovim"
 # Languages and runtimes
 brew "node"
 brew "oven-sh/bun/bun"
-brew "python@3.13"
+brew "python@3.15" # latest Python as of Dec 2026
 brew "uv"          # Python packages and virtualenvs
 
 # Apps
