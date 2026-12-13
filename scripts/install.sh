@@ -2,26 +2,31 @@
 
 # ───────────────────────────────
 #  Rig Installer
-#  Usage: run from a clone of the repo (it is private, see README):
-#           ~/rig/scripts/install.sh
+#  Usage: curl -fsSL https://raw.githubusercontent.com/harsh7z/rig/main/scripts/install.sh | bash
+#     or: ./scripts/install.sh from a clone
 #  Safe to re-run: skips what is already installed.
 # ───────────────────────────────
 
 set -e
 
+REPO_TARBALL="https://github.com/harsh7z/rig/archive/refs/heads/main.tar.gz"
 REX_FEED="https://blob.superlogical.com/public/rex-app/stable-arm64/appcast.xml"
-
-# Config files are read from the clone this script lives in
-SRC="$(cd "$(dirname "$0")/.." && pwd)"
-if [ ! -f "$SRC/Brewfile" ]; then
-  echo "Run this from a clone of the repo: gh repo clone harsh7z/rig ~/rig && ~/rig/scripts/install.sh"
-  exit 1
-fi
-echo "Installing from $SRC"
 
 # Temp dir for downloads
 TMP=$(mktemp -d)
 trap "rm -rf $TMP" EXIT
+
+# Config files: use the clone this script lives in, otherwise download the repo
+SRC=""
+if [ -n "${BASH_SOURCE[0]}" ] && [ -f "$(dirname "${BASH_SOURCE[0]}")/../Brewfile" ]; then
+  SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+else
+  echo "Downloading rig..."
+  mkdir -p "$TMP/rig"
+  curl -fsSL "$REPO_TARBALL" | tar -xz -C "$TMP/rig" --strip-components=1
+  SRC="$TMP/rig"
+fi
+echo "Installing from $SRC"
 
 # ───────────────────────────────
 #  Homebrew
