@@ -8,7 +8,9 @@ My dev environment setup — minimal, dark, focused.
 curl -fsSL https://raw.githubusercontent.com/harsh7z/rig/main/scripts/install.sh | bash
 ```
 
-Works on a fresh Mac: installs Homebrew, VS Code, Ghostty, the fonts, Oh My Zsh, Powerlevel10k and the Zsh plugins if they are missing, then copies the configs below. Safe to re-run.
+Works on a fresh Mac: installs Homebrew, everything in the `Brewfile` (CLI tools, Node, Bun, Python, VS Code, Docker Desktop, fonts), Rex, Oh My Zsh, Powerlevel10k, the Zsh plugins and Claude Code, then copies the configs below. Safe to re-run.
+
+To add a tool to every machine, add a line to `Brewfile`.
 
 ## What's included
 
@@ -18,7 +20,8 @@ Works on a fresh Mac: installs Homebrew, VS Code, Ghostty, the fonts, Oh My Zsh,
 | VS Code keybindings | `vscode/keybindings.json` |
 | VS Code extensions | `vscode/extensions.txt` |
 | Vim cheat sheet | `vscode/vim-cheatsheet.md` |
-| Ghostty terminal | `ghostty/config` |
+| Tools and apps | `Brewfile` |
+| Rex theme + font | `rex/appearance.plist` |
 | Zsh config | `zsh/.zshrc` |
 | Powerlevel10k | `zsh/.p10k.zsh` |
 
@@ -27,7 +30,7 @@ Works on a fresh Mac: installs Homebrew, VS Code, Ghostty, the fonts, Oh My Zsh,
 - **Editor:** VS Code + Vim keybindings
 - **Theme:** Vitesse Black (pure OLED black)
 - **Font:** JetBrains Mono NL
-- **Terminal:** Ghostty + Fruity Punch theme
+- **Terminal:** Rex + Fruity Punch theme
 - **Shell:** Zsh + Oh My Zsh + Powerlevel10k
 - **Icons:** Hypernym Icons
 
@@ -41,11 +44,11 @@ Works on a fresh Mac: installs Homebrew, VS Code, Ghostty, the fonts, Oh My Zsh,
 - Minimap with git change indicators (toggle: `Cmd + M`)
 - Format on save with Prettier
 
-## Ghostty
+## Rex
 
 - Fruity Punch color scheme on pitch black
-- JetBrains Mono NL font
-- Padding for clean look
+- JetBrains Mono font
+- Settings are applied only where Rex has never been set up
 
 ## Zsh
 
